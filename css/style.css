@@ -112,6 +112,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
@@ -120,6 +121,7 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: hidden;
+  max-width: 100%;
   transition: background 0.4s ease, color 0.4s ease;
 }
 
@@ -165,6 +167,8 @@ p { color: var(--text-secondary); }
   font-family: var(--font-heading);
   font-weight: 900;
   margin-bottom: var(--space-md);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 .section-subtitle {
   color: var(--text-secondary);
@@ -188,9 +192,9 @@ p { color: var(--text-secondary); }
 
 .section-alt { background: var(--bg-soft); }
 
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-xl); }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xl); }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-xl); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl); }
 .grid-auto { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-xl); }
 
 .flex { display: flex; }
@@ -1618,14 +1622,15 @@ p { color: var(--text-secondary); }
 }
 @media (max-width: 900px) {
   .nav-links { display: none; }
-  .nav-hamburger { display: flex; order: -1; }
+  .nav-hamburger { display: flex; }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: 1fr; }
   .cart-drawer { width: 100%; max-width: 420px; }
   /* Hide control buttons and signup button from header on mobile — they go in mobile-nav */
   .nav-actions .control-btn,
-  .nav-actions .nav-icon-btn,
   .nav-actions .btn { display: none; }
+  .nav-actions .nav-icon-btn { display: flex; }
+  .nav-container { justify-content: space-between; }
 }
 
 /* Mobile nav utility row (theme / RTL / cart) */
@@ -1773,11 +1778,9 @@ p { color: var(--text-secondary); }
 /* ── Professional Redesign Visuals ──────────────────────── */
 
 /* SVG Icon Global Styling */
-.nav-icon-btn svg,
 .btn svg,
 .trust-icon svg,
 .cat-mini-icon svg,
-.search-icon svg,
 .product-card svg,
 .benefit-card svg {
   display: inline-block;
@@ -1787,6 +1790,18 @@ p { color: var(--text-secondary); }
   fill: currentColor;
   stroke: currentColor;
   stroke-width: 0;
+  transition: transform 0.3s var(--ease-bounce), filter 0.3s ease;
+}
+
+.nav-icon-btn svg,
+.search-icon svg {
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2px;
   transition: transform 0.3s var(--ease-bounce), filter 0.3s ease;
 }
 
