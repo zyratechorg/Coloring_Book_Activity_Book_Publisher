@@ -45,7 +45,7 @@
     .activity-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; transition: all var(--transition); box-shadow: var(--shadow-card); text-align: center; }
     .activity-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
     .activity-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
-    .activity-img svg { width: 4.5rem; height: 4.5rem; color: var(--text-primary); stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .activity-img svg { width: 4.5rem; height: 4.5rem; color: var(--text-primary); stroke: currentColor; fill: none; stroke-width: 1.5; overflow: visible; padding: 4px; box-sizing: border-box; }
     [data-theme="dark"] .activity-img {
       background: linear-gradient(145deg, #1A1A26, #0D0D14) !important;
     }
@@ -146,29 +146,57 @@
       <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
     </symbol>
     <symbol id="icon-cat-animals" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12" opacity="0.3"/>
-      <circle cx="8" cy="11" r="1.5" fill="currentColor"/><circle cx="16" cy="11" r="1.5" fill="currentColor"/><path d="M10 15c.5.5 1.5.5 2 0" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 13c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zM7.5 11c-1.105 0-2 .895-2 2s.895 2 2 2 2-.895 2-2-.895-2-2-2zM16.5 11c-1.105 0-2 .895-2 2s.895 2 2 2 2-.895 2-2-.895-2-2-2zM9 6c-.828 0-1.5.672-1.5 1.5S8.172 9 9 9s1.5-.672 1.5-1.5S9.828 6 9 6zM15 6c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5 1.5-.672 1.5-1.5S15.828 6 15 6z"/>
     </symbol>
     <symbol id="icon-cat-dinosaurs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2a10 10 0 0 0-10 10c0 4.6 3.1 8.5 7.4 9.6l.6-2a8 8 0 0 1-6-7.6 8 8 0 1 1 15.5-2.8l1.9-.7a10 10 0 0 0-9.4-6.5z"/>
-      <path d="M17 14.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="currentColor"/>
+      <path d="M3 14c0-3.5 2.5-6 6-6h2c0-3 2-5 4.5-5S19 5.5 19 8c2.5 0 4 1.5 4 4.5 0 2.5-1.5 4.5-4.5 5h-1c-1.5 2.5-4 3.5-6.5 3.5H9c-3.5 0-6-2.5-6-6z" />
+      <circle cx="14" cy="7" r="1" fill="currentColor" />
+      <path d="M9 20v2M13 20v2" />
     </symbol>
     <symbol id="icon-cat-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M4.5 16.5c-1.5 1.5-2.5 3.5-2.5 5.5h22c0-2-1-4-2.5-5.5M12 2v14M8 7l4-5 4 5M7 11h10"/>
+      <path d="M4.5 16.5c-1.5 1.25-2.5 3.5-2.5 5.5C4 22 6.25 21 7.5 19.5M12 2C6 2 2 6 2 12c0 2.5 1.5 4.5 3.5 5.5l11-11C15.5 4.5 13.5 2 12 2zM16.5 7.5l-11 11c1 2 3 3.5 5.5 3.5 6 0 10-4 10-10 0-1.5-2.5-3.5-4.5-4.5z" />
+      <circle cx="12" cy="9" r="1" />
     </symbol>
     <symbol id="icon-cat-alphabet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 18L8 5l5 13M4.5 14h7M15 9h5v6a3 3 0 0 1-6 0v-6h1"/>
+      <path d="M5 19L9 7l4 12M6.5 15h5M15 7v12M15 7h3a2.5 2.5 0 0 1 0 5h-3M15 12h3.5a2.5 2.5 0 0 1 0 5h-3.5" />
     </symbol>
     <symbol id="icon-cat-numbers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M5 5v5h4M7 5v14M15 5h4v5h-4v4h4v5h-4"/>
+      <path d="M5 19L12 5" />
+      <path d="M12 5L19 19" stroke-dasharray="3 3" />
+      <path d="M19 19H5" stroke-dasharray="3 3" />
+      <circle cx="5" cy="19" r="2.5" fill="currentColor" />
+      <circle cx="12" cy="5" r="2.5" fill="currentColor" />
+      <circle cx="19" cy="19" r="2.5" fill="currentColor" />
     </symbol>
     <symbol id="icon-cat-nature" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" opacity="0.2"/>
-      <path d="M12 7c-2 2-3 5-1 8s5 3 7 1M12 7c2-2 5-3 8-1s3 5 1 7"/>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 1 9.8a7 7 0 0 1-13.9.2" />
+      <path d="M9 22L20 11" />
     </symbol>
-    <symbol id="icon-cat-mandala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10" opacity="0.3"/><circle cx="12" cy="12" r="5"/>
-      <circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>
+    <symbol id="icon-cat-mandala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.32119 19.4626 5.37805 20.2078 4.98188 20.736C4.41703 21.4892 4.8711 22 5.8118 22H12Z" />
+      <circle cx="7.5" cy="10.5" r="1" fill="currentColor" />
+      <circle cx="11.5" cy="7.5" r="1" fill="currentColor" />
+      <circle cx="16.5" cy="9.5" r="1" fill="currentColor" />
+      <circle cx="15.5" cy="14.5" r="1" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-cat-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+    </symbol>
+    <symbol id="icon-cat-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22v-4h3a2 2 0 0 0 2-2v-3h4a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4V3a2 2 0 0 0-2-2h-3v4a2 2 0 0 0-2 2v3H3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h4v3a2 2 0 0 0 2 2h3z" />
+    </symbol>
+    <symbol id="icon-cat-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
+      <line x1="9.8" y1="8.2" x2="20" y2="17" /><line x1="9.8" y1="15.8" x2="20" y2="7" />
+    </symbol>
+    <symbol id="icon-cat-story" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+      <path d="M8 10h.01M16 10h.01" />
+      <path d="M12 14a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3z" />
+    </symbol>
+    <symbol id="icon-cat-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5z" />
+      <line x1="3" y1="7" x2="9" y2="7" /><line x1="3" y1="12" x2="12" y2="12" /><line x1="3" y1="17" x2="9" y2="17" />
     </symbol>
     <symbol id="icon-cat-holiday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2l3 6H9zM12 6l5 8H7zM12 12l7 8H5zM12 20v2"/>
@@ -543,15 +571,15 @@
       </div>
       <div class="grid-4">
         <div class="activity-card reveal reveal-delay-1">
-          <div class="activity-img" style="background:linear-gradient(145deg,#E3F2FD,#F3E5F5);">🎨</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#E3F2FD,#F3E5F5);"><svg><use href="#icon-cat-mandala"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Coloring Pages</div><div class="activity-count">180+ designs</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-2">
-          <div class="activity-img" style="background:linear-gradient(145deg,#FFF8E1,#FFF3F1);">✏️</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#FFF8E1,#FFF3F1);"><svg><use href="#icon-cat-pencil"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Tracing & Drawing</div><div class="activity-count">90+ exercises</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-3">
-          <div class="activity-img" style="background:linear-gradient(145deg,#E8F5E9,#E3F2FD);">🧩</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#E8F5E9,#E3F2FD);"><svg><use href="#icon-cat-puzzle"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Puzzles & Mazes</div><div class="activity-count">65+ challenges</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-4">
@@ -563,15 +591,15 @@
           <div class="activity-info"><div class="activity-name">Letter & Number Practice</div><div class="activity-count">120+ worksheets</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-2">
-          <div class="activity-img" style="background:linear-gradient(145deg,#E8F5E9,#FFF3F1);">✂️</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#E8F5E9,#FFF3F1);"><svg><use href="#icon-cat-scissors"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Cut & Paste</div><div class="activity-count">30+ activities</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-3">
-          <div class="activity-img" style="background:linear-gradient(145deg,#EDE7F6,#E3F2FD);">🎭</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#EDE7F6,#E3F2FD);"><svg><use href="#icon-cat-story"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Storytelling Prompts</div><div class="activity-count">50+ prompts</div></div>
         </div>
         <div class="activity-card reveal reveal-delay-4">
-          <div class="activity-img" style="background:linear-gradient(145deg,#FFF8E1,#E8F5E9);">📐</div>
+          <div class="activity-img" style="background:linear-gradient(145deg,#FFF8E1,#E8F5E9);"><svg><use href="#icon-cat-ruler"></use></svg></div>
           <div class="activity-info"><div class="activity-name">Pattern Recognition</div><div class="activity-count">45+ activities</div></div>
         </div>
       </div>

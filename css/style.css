@@ -1626,10 +1626,10 @@ p { color: var(--text-secondary); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: 1fr; }
   .cart-drawer { width: 100%; max-width: 420px; }
-  /* Hide control buttons and signup button from header on mobile — they go in mobile-nav */
+  /* Hide control buttons, signup button, and cart button from header on mobile — they go in mobile-nav */
   .nav-actions .control-btn,
-  .nav-actions .btn { display: none; }
-  .nav-actions .nav-icon-btn { display: flex; }
+  .nav-actions .btn,
+  .nav-actions .nav-icon-btn { display: none; }
   .nav-container { justify-content: space-between; }
 }
 
