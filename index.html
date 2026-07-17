@@ -35,7 +35,8 @@
     .book-secondary { position: absolute; width: 200px; height: 260px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 20px 50px rgba(0,0,0,.2); animation: floatBook 5s ease-in-out infinite; background-size: cover; background-position: center; }
     .book-2 { top: -40px; right: -60px; animation-delay: 1s; z-index: 1; }
     .book-3 { bottom: -30px; left: -50px; animation-delay: 2s; z-index: 1; }
-    .hero-badge { position: absolute; background: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.12); font-family: var(--font-heading); font-weight: 800; font-size: .82rem; display: flex; align-items: center; gap: .4rem; white-space: nowrap; z-index: 3; }
+    .hero-badge { position: absolute; background: #fff; border-radius: 8px; padding: .35rem .65rem; box-shadow: 0 4px 14px rgba(0,0,0,.10); font-family: var(--font-heading); font-weight: 800; font-size: .72rem; display: flex; align-items: center; gap: .25rem; white-space: nowrap; z-index: 3; }
+    .hero-badge svg { width: 13px; height: 13px; }
     [data-theme="dark"] .hero-badge { background: var(--bg-card); border: 1px solid var(--border); }
     .badge-1 { top: 20px; left: -30px; }
     .badge-2 { bottom: 40px; right: -20px; }
@@ -121,6 +122,8 @@
     /* School CTA */
     .school-cta { background: linear-gradient(135deg, #1A237E 0%, #283593 100%); border-radius: var(--radius-xl); padding: 4rem 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
     @media (max-width: 700px) { .school-cta { grid-template-columns: 1fr; text-align: center; } }
+    .school-cta .section-label { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .school-cta .section-label svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
     .school-cta h2 { color: #fff; margin-bottom: .75rem; }
     .school-cta p { color: rgba(255,255,255,.8); margin-bottom: 1.5rem; }
     .school-stat { display: flex; align-items: flex-start; gap: .75rem; background: rgba(255,255,255,.1); border-radius: var(--radius-md); padding: .75rem 1.25rem; margin-bottom: .75rem; text-align: left; }
@@ -1050,7 +1053,7 @@
             <div>
               <div class="author-name">Sarah Mitchell</div>
               <div class="author-role">Parent of 2</div>
-              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+              <div class="author-stars">⭐⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>
@@ -1061,7 +1064,7 @@
             <div>
               <div class="author-name">James Harrison</div>
               <div class="author-role">Elementary Teacher</div>
-              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+              <div class="author-stars">⭐⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>
@@ -1072,7 +1075,7 @@
             <div>
               <div class="author-name">Priya Sharma</div>
               <div class="author-role">Adult Coloring Enthusiast</div>
-              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+              <div class="author-stars">⭐⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>

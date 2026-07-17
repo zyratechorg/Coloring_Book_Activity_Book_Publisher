@@ -45,13 +45,16 @@
     .activity-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; transition: all var(--transition); box-shadow: var(--shadow-card); text-align: center; }
     .activity-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
     .activity-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .activity-img svg { width: 4.5rem; height: 4.5rem; color: var(--text-primary); stroke: currentColor; fill: none; stroke-width: 1.5; }
+    [data-theme="dark"] .activity-img { filter: brightness(0.9); }
     .activity-info { padding: 1.25rem; }
     .activity-name { font-family: var(--font-heading); font-weight: 800; font-size: 1rem; margin-bottom: .3rem; }
     .activity-count { font-size: .82rem; color: var(--text-muted); }
     /* Download cards */
-    .free-card { background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius-xl); padding: 2rem; text-align: center; transition: all var(--transition); }
+    .free-card { background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius-xl); padding: 2rem; text-align: center; transition: all var(--transition); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .free-card:hover { border-color: var(--green); transform: translateY(-4px); }
-    .free-emoji { font-size: 3.5rem; display: block; margin-bottom: 1rem; }
+    .free-emoji { font-size: 3.5rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; height: 80px; width: 100%; }
+    .free-emoji svg { width: 4.5rem; height: 4.5rem; color: var(--text-primary); stroke: currentColor; fill: none; stroke-width: 1.5; }
     /* Contact CTA section */
     .contact-cta { background: var(--grad-blue); border-radius: var(--radius-xl); padding: 4rem 3rem; text-align: center; position: relative; overflow: hidden; }
     .contact-cta h2, .contact-cta p { color: #fff; }
@@ -203,7 +206,7 @@
           <!-- live stats -->
           <div class="hero2-stats" style="display:flex;gap:2rem;margin-top:2.5rem;flex-wrap:wrap;">
             <div><div style="color:var(--text-primary);font-family:var(--font-heading);font-weight:900;font-size:1.8rem;">500+</div><div style="color:var(--text-secondary);font-size:.85rem;">Unique Books</div></div>
-            <div><div style="color:var(--text-primary);font-family:var(--font-heading);font-weight:900;font-size:1.8rem;">4.9 <svg><use href="#icon-star"></use></svg></div><div style="color:var(--text-secondary);font-size:.85rem;">Avg Rating</div></div>
+            <div><div style="color:var(--text-primary);font-family:var(--font-heading);font-weight:900;font-size:1.8rem;display:inline-flex;align-items:center;gap:.3rem;">4.9 <svg style="width:1.1rem;height:1.1rem;fill:var(--yellow, #f59e0b);flex-shrink:0;"><use href="#icon-star"></use></svg></div><div style="color:var(--text-secondary);font-size:.85rem;">Avg Rating</div></div>
             <div><div style="color:var(--text-primary);font-family:var(--font-heading);font-weight:900;font-size:1.8rem;">50K+</div><div style="color:var(--text-secondary);font-size:.85rem;">Customers</div></div>
           </div>
         </div>
@@ -540,7 +543,7 @@
                 <div>
                   <div class="author-name">Emily Chen</div>
                   <div class="author-role">Homeschool Parent</div>
-                  <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+                  <div class="author-stars">⭐⭐⭐⭐⭐</div>
                 </div>
               </div>
             </div>
@@ -553,7 +556,7 @@
                 <div>
                   <div class="author-name">Daniel Torres</div>
                   <div class="author-role">Gift Buyer</div>
-                  <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+                  <div class="author-stars">⭐⭐⭐⭐⭐</div>
                 </div>
               </div>
             </div>
@@ -566,7 +569,7 @@
                 <div>
                   <div class="author-name">Ms. Rodriguez</div>
                   <div class="author-role">Kindergarten Teacher</div>
-                  <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
+                  <div class="author-stars">⭐⭐⭐⭐⭐</div>
                 </div>
               </div>
             </div>

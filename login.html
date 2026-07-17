@@ -32,9 +32,10 @@
     .divider-text::before { left: 0; }
     .divider-text::after { right: 0; }
     /* Password toggle */
-    .password-wrap { position: relative; width: 100%; }
+    .password-wrap { position: relative; width: 100%; display: flex; align-items: center; }
     .password-wrap .form-input { width: 100%; padding-right: 3rem; }
-    .password-toggle { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1rem; border: none; background: transparent; color: var(--text-muted); }
+    .password-toggle { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1rem; border: none; background: transparent; color: var(--text-muted); display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; }
+    .password-toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
     /* Form row for side-by-side inputs */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     /* Benefits list on visual side */

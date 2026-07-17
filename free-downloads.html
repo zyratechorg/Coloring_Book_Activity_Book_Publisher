@@ -36,11 +36,12 @@
     .gate-perk::before { content: '✓'; color: var(--green); font-weight: 800; }
 
     /* Challenge cards */
-    .challenge-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2rem; text-align: center; box-shadow: var(--shadow-card); transition: all var(--transition); }
+    .challenge-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2rem; text-align: center; box-shadow: var(--shadow-card); transition: all var(--transition); display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .challenge-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .challenge-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+    .challenge-icon { font-size: 3rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; height: 60px; width: 100%; }
+    .challenge-icon svg { width: 4.5rem; height: 4.5rem; color: var(--text-primary); stroke: currentColor; fill: none; stroke-width: 1.5; }
     .challenge-title { font-family: var(--font-heading); font-weight: 800; margin-bottom: .5rem; }
-    .challenge-diff { display: inline-block; padding: .2rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 800; margin-bottom: 1rem; }
+    .challenge-diff { display: inline-flex; align-items: center; gap: 0.25rem; padding: .2rem .75rem; border-radius: 999px; font-size: .75rem; font-weight: 800; margin-bottom: 1rem; }
 
     /* Hero CTA buttons — full width on small phones */
     @media (max-width: 600px) {
@@ -396,8 +397,8 @@
             <div class="download-title">Count &amp; Color — Numbers 1–10</div>
             <div class="download-meta">Grades K–1 · 1 Page · Math</div>
             <div class="download-footer-split">
-              <button class="download-btn-split" onclick="showDownloadToast('<svg><use href="#icon-cat-numbers"></use></svg> Count &amp; Color Worksheet')">⬇️ Free Download</button>
-              <button class="download-quick-preview-btn" onclick="showDownloadToast('<svg><use href="#icon-cat-numbers"></use></svg> Previewing Count &amp; Color')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
+              <button class="download-btn-split" onclick="showDownloadToast('Count &amp; Color Worksheet')">⬇️ Free Download</button>
+              <button class="download-quick-preview-btn" onclick="showDownloadToast('Previewing Count &amp; Color')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -432,8 +433,8 @@
             <div class="download-title">Alphabet Practice A–Z</div>
             <div class="download-meta">Pre-K · 1 Page · Literacy</div>
             <div class="download-footer-split">
-              <button class="download-btn-split" onclick="showDownloadToast('<svg><use href="#icon-cat-alphabet"></use></svg> Alphabet Practice Worksheet')">⬇️ Free Download</button>
-              <button class="download-quick-preview-btn" onclick="showDownloadToast('<svg><use href="#icon-cat-alphabet"></use></svg> Previewing Alphabet Practice')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
+              <button class="download-btn-split" onclick="showDownloadToast('Alphabet Practice Worksheet')">⬇️ Free Download</button>
+              <button class="download-quick-preview-btn" onclick="showDownloadToast('Previewing Alphabet Practice')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -470,8 +471,8 @@
             <div class="download-title">Shapes &amp; Colors Matching</div>
             <div class="download-meta">Ages 3–5 · 1 Page · Concepts</div>
             <div class="download-footer-split">
-              <button class="download-btn-split" onclick="showDownloadToast('🟢 Shapes &amp; Colors Worksheet')">⬇️ Free Download</button>
-              <button class="download-quick-preview-btn" onclick="showDownloadToast('🟢 Previewing Shapes &amp; Colors')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
+              <button class="download-btn-split" onclick="showDownloadToast('Shapes &amp; Colors Worksheet')">⬇️ Free Download</button>
+              <button class="download-quick-preview-btn" onclick="showDownloadToast('Previewing Shapes &amp; Colors')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -505,8 +506,8 @@
             <div class="download-title">Seasons &amp; Nature Coloring</div>
             <div class="download-meta">Grades K–2 · 1 Page · Science</div>
             <div class="download-footer-split">
-              <button class="download-btn-split" onclick="showDownloadToast('<svg><use href="#icon-cat-mandala"></use></svg> Seasons Coloring Worksheet')">⬇️ Free Download</button>
-              <button class="download-quick-preview-btn" onclick="showDownloadToast('<svg><use href="#icon-cat-mandala"></use></svg> Previewing Seasons Coloring')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
+              <button class="download-btn-split" onclick="showDownloadToast('Seasons Coloring Worksheet')">⬇️ Free Download</button>
+              <button class="download-quick-preview-btn" onclick="showDownloadToast('Previewing Seasons Coloring')" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -526,23 +527,23 @@
         <div class="challenge-card reveal reveal-delay-1">
           <span class="challenge-icon">🦁</span>
           <div class="challenge-title">Safari Color Challenge</div>
-          <span class="challenge-diff" style="background:var(--sky-blue-light);color:var(--sky-blue-dark);"><svg><use href="#icon-star"></use></svg> Beginner</span>
+          <span class="challenge-diff" style="background:var(--sky-blue-light);color:var(--sky-blue-dark);">⭐ Beginner</span>
           <p style="font-size:.9rem;margin-bottom:1.25rem;">Color 5 different African animals using only the colors in a 6-crayon set. Share your artwork!</p>
-          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('🦁 Safari Challenge Pack')">⬇️ Download Challenge</a>
+          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('Safari Challenge Pack')">⬇️ Download Challenge</a>
         </div>
         <div class="challenge-card reveal reveal-delay-2">
           <span class="challenge-icon">🌈</span>
           <div class="challenge-title">Rainbow Mandala Challenge</div>
-          <span class="challenge-diff" style="background:var(--yellow-light);color:var(--yellow-dark);"><svg><use href="#icon-star"></use></svg><svg><use href="#icon-star"></use></svg> Intermediate</span>
+          <span class="challenge-diff" style="background:var(--yellow-light);color:var(--yellow-dark);">⭐⭐ Intermediate</span>
           <p style="font-size:.9rem;margin-bottom:1.25rem;">Complete our signature mandala using the full rainbow spectrum in a specific pattern order.</p>
-          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('🌈 Mandala Challenge Pack')">⬇️ Download Challenge</a>
+          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('Mandala Challenge Pack')">⬇️ Download Challenge</a>
         </div>
         <div class="challenge-card reveal reveal-delay-3">
           <span class="challenge-icon"><svg><use href="#icon-cat-space"></use></svg></span>
           <div class="challenge-title">Galaxy Creation Challenge</div>
-          <span class="challenge-diff" style="background:var(--coral-light);color:var(--coral-dark);"><svg><use href="#icon-star"></use></svg>⭐<svg><use href="#icon-star"></use></svg> Advanced</span>
+          <span class="challenge-diff" style="background:var(--coral-light);color:var(--coral-dark);">⭐⭐⭐ Advanced</span>
           <p style="font-size:.9rem;margin-bottom:1.25rem;">Design your own galaxy — create planets, stars, and nebulas using blending techniques.</p>
-          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('<svg><use href="#icon-cat-space"></use></svg> Galaxy Challenge Pack')">⬇️ Download Challenge</a>
+          <a href="#" class="btn btn-secondary btn-sm" style="width:100%;justify-content:center;" onclick="event.preventDefault();showDownloadToast('Galaxy Challenge Pack')">⬇️ Download Challenge</a>
         </div>
       </div>
     </div>

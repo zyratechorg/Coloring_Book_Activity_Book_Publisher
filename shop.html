@@ -18,6 +18,7 @@
     .sidebar-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
     .sidebar-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
     .sidebar-title { font-family: var(--font-heading); font-weight: 800; font-size: .95rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .sidebar-title svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
     .filter-check { display: flex; align-items: center; gap: .6rem; padding: .4rem 0; cursor: pointer; font-size: .9rem; color: var(--text-secondary); transition: color var(--transition); }
     .filter-check:hover { color: var(--sky-blue); }
     .filter-check input { accent-color: var(--sky-blue); width: 16px; height: 16px; }
@@ -39,10 +40,12 @@
     .search-wrap { position: relative; margin-bottom: 2rem; }
     .search-input { width: 100%; padding: .85rem 1.2rem .85rem 3rem; border: 1.5px solid var(--border); border-radius: var(--radius-full); background: var(--bg-soft); color: var(--text-primary); font-size: .95rem; outline: none; transition: all var(--transition); }
     .search-input:focus { border-color: var(--sky-blue); box-shadow: 0 0 0 3px rgba(41,182,246,.12); }
-    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; pointer-events: none; }
+    .search-icon { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.1rem; pointer-events: none; display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; }
+    .search-icon svg { width: 100%; height: 100%; fill: none; stroke: var(--text-muted); stroke-width: 2; }
     /* Promo badge strip */
     .promo-strip { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-    .promo-tag { display: flex; align-items: center; gap: .4rem; padding: .4rem .9rem; border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 700; font-size: .8rem; cursor: pointer; transition: all .2s; }
+    .promo-tag { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .4rem .9rem; border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 700; font-size: .8rem; cursor: pointer; transition: all .2s; height: 32px; box-sizing: border-box; }
+    .promo-tag svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .promo-tag:hover { transform: scale(1.05); }
 
     /* Mobile/Tablet filter toggle */

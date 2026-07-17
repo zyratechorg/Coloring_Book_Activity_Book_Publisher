@@ -19,9 +19,10 @@
     .collection-emoji { font-size: 7rem; opacity: .9; transition: transform .5s var(--ease-bounce); z-index: 1; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); }
     .collection-card:hover .collection-emoji { transform: translate(-50%,-62%) scale(1.15) rotate(8deg); }
     .collection-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%); z-index: 2; }
-    .collection-info { position: relative; z-index: 3; padding: 1.5rem; width: 100%; }
-    .collection-title { font-family: var(--font-heading); font-weight: 900; font-size: 1.25rem; color: #fff; margin-bottom: .4rem; min-height: 3.2rem; display: flex; align-items: center; gap: .5rem; line-height: 1.2; }
-    .collection-meta { font-size: .82rem; color: rgba(255,255,255,.85); margin-bottom: .85rem; min-height: 2.5rem; display: flex; align-items: center; line-height: 1.3; }
+    .collection-info { position: relative; z-index: 3; padding: 1.5rem; width: 100%; text-align: center; }
+    .collection-title { font-family: var(--font-heading); font-weight: 900; font-size: 1.2rem; color: #fff; margin-bottom: .4rem; display: flex; align-items: center; justify-content: center; gap: .4rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .collection-title svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .collection-meta { font-size: .82rem; color: rgba(255,255,255,.85); margin-bottom: .85rem; line-height: 1.3; }
     .collection-cta { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.2); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .4rem 1rem; color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: .82rem; transition: all .25s; }
     .collection-cta:hover { background: rgba(255,255,255,.35); }
     /* Feature badge on card */

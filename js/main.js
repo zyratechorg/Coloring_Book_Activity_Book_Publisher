@@ -156,7 +156,7 @@
     if (cart.length === 0) {
       container.innerHTML = `
         <div class="cart-empty">
-          <span class="empty-icon">🛒</span>
+          <span class="empty-icon"><svg viewBox="0 0 24 24"><use href="#icon-cart"></use></svg></span>
           <p>Your cart is empty!</p>
           <a href="shop.html" class="btn btn-secondary btn-sm" style="margin-top:1rem;">Browse Books</a>
         </div>`;
