@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Collections – ColorSpark | Animals, Space, Mandala & More</title>
   <meta name="description" content="Browse ColorSpark's full themed collection library. Animals, Dinosaurs, Space, Alphabet, Mandala, Holiday, Educational — find the perfect theme for every artist." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
@@ -20,8 +20,8 @@
     .collection-card:hover .collection-emoji { transform: translate(-50%,-62%) scale(1.15) rotate(8deg); }
     .collection-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%); z-index: 2; }
     .collection-info { position: relative; z-index: 3; padding: 1.5rem; width: 100%; }
-    .collection-title { font-family: var(--font-heading); font-weight: 900; font-size: 1.3rem; color: #fff; margin-bottom: .4rem; }
-    .collection-meta { font-size: .85rem; color: rgba(255,255,255,.8); margin-bottom: .85rem; }
+    .collection-title { font-family: var(--font-heading); font-weight: 900; font-size: 1.25rem; color: #fff; margin-bottom: .4rem; min-height: 3.2rem; display: flex; align-items: center; gap: .5rem; line-height: 1.2; }
+    .collection-meta { font-size: .82rem; color: rgba(255,255,255,.85); margin-bottom: .85rem; min-height: 2.5rem; display: flex; align-items: center; line-height: 1.3; }
     .collection-cta { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.2); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .4rem 1rem; color: #fff; font-family: var(--font-heading); font-weight: 700; font-size: .82rem; transition: all .25s; }
     .collection-cta:hover { background: rgba(255,255,255,.35); }
     /* Feature badge on card */
@@ -32,11 +32,85 @@
   </style>
 </head>
 <body>
+  <!-- Global SVG Icon Library -->
+  <svg style="display: none;">
+    <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <symbol id="icon-wishlist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </symbol>
+    <symbol id="icon-quickview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="21 16 12 21 3 16 3 8 12 3 21 8 21 16"/><polyline points="3 8 12 13 21 8"/><line x1="12" y1="21" x2="12" y2="13"/>
+    </symbol>
+    <symbol id="icon-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+    </symbol>
+    <symbol id="icon-cat-animals" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12" opacity="0.3"/>
+      <circle cx="8" cy="11" r="1.5" fill="currentColor"/><circle cx="16" cy="11" r="1.5" fill="currentColor"/><path d="M10 15c.5.5 1.5.5 2 0" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-cat-dinosaurs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a10 10 0 0 0-10 10c0 4.6 3.1 8.5 7.4 9.6l.6-2a8 8 0 0 1-6-7.6 8 8 0 1 1 15.5-2.8l1.9-.7a10 10 0 0 0-9.4-6.5z"/>
+      <path d="M17 14.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-cat-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 16.5c-1.5 1.5-2.5 3.5-2.5 5.5h22c0-2-1-4-2.5-5.5M12 2v14M8 7l4-5 4 5M7 11h10"/>
+    </symbol>
+    <symbol id="icon-cat-alphabet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18L8 5l5 13M4.5 14h7M15 9h5v6a3 3 0 0 1-6 0v-6h1"/>
+    </symbol>
+    <symbol id="icon-cat-numbers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5v5h4M7 5v14M15 5h4v5h-4v4h4v5h-4"/>
+    </symbol>
+    <symbol id="icon-cat-nature" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" opacity="0.2"/>
+      <path d="M12 7c-2 2-3 5-1 8s5 3 7 1M12 7c2-2 5-3 8-1s3 5 1 7"/>
+    </symbol>
+    <symbol id="icon-cat-mandala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" opacity="0.3"/><circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>
+    </symbol>
+    <symbol id="icon-cat-holiday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l3 6H9zM12 6l5 8H7zM12 12l7 8H5zM12 20v2"/>
+    </symbol>
+    <symbol id="icon-cat-educational" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/>
+    </symbol>
+    <symbol id="icon-cat-fantasy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="currentColor"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+    </symbol>
+    <symbol id="icon-cat-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 10c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 5.5-2.5 8 0M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 5.5-2.5 8 0"/>
+    </symbol>
+    <symbol id="icon-cat-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18M5 21V7l4-2v16M13 21V11l3-2v12M19 21V15h2v6"/>
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </symbol>
+    <symbol id="icon-theme-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </symbol>
+    <symbol id="icon-theme-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </symbol>
+  </svg>
   <div class="page-scroll-progress"></div>
   <!-- NAVBAR -->
   <nav id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🎨</div><span>ColorSpark</span></a>
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><img src="images/logo.svg" alt="ColorSpark Logo" /></div><span>ColorSpark</span></a>
       <div class="nav-links">
         <a href="index.html" class="nav-link">Home</a>
         <a href="home2.html" class="nav-link">Home 2</a>
@@ -50,7 +124,7 @@
       <div class="nav-actions">
         <button class="control-btn theme-toggle-btn">🌙</button>
         <button class="control-btn rtl-toggle-btn">↔️</button>
-        <button class="nav-icon-btn open-cart-btn">🛒<span class="cart-count">0</span></button>
+        <button class="nav-icon-btn open-cart-btn"><svg><use href="#icon-cart"></use></svg><span class="cart-count">0</span></button>
         <a href="login.html" class="btn btn-primary btn-sm">Signup</a>
       </div>
       <button class="nav-hamburger"><span></span><span></span><span></span></button>
@@ -69,7 +143,7 @@
     <div class="mobile-nav-utils">
       <button class="control-btn theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
       <button class="control-btn rtl-toggle-btn" title="Toggle RTL">↔️</button>
-      <button class="nav-icon-btn open-cart-btn" title="Shopping Cart">🛒<span class="cart-count">0</span></button>
+      <button class="nav-icon-btn open-cart-btn" title="Shopping Cart"><svg><use href="#icon-cart"></use></svg><span class="cart-count">0</span></button>
       <a href="login.html" class="btn btn-primary btn-sm" style="flex:1;text-align:center;">Signup</a>
     </div>
   </div>
@@ -112,7 +186,7 @@
           <div class="collection-overlay"></div>
           <span class="coll-badge"><span class="product-badge badge-best">Popular</span></span>
           <div class="collection-info">
-            <div class="collection-title">🐾 Animals Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-animals"></use></svg> Animals Collection</div>
             <div class="collection-meta">48 Books · Ages 3–12 · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -121,11 +195,11 @@
         <!-- Dinosaurs -->
         <div class="collection-card reveal reveal-delay-2" data-category="kids" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#FFF8E1,#FFE0B2,#FFCC80);"></div>
-          <div class="collection-emoji">🦕</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-dinosaurs"></use></svg></div>
           <div class="collection-overlay"></div>
           <span class="coll-badge"><span class="product-badge badge-new">NEW</span></span>
           <div class="collection-info">
-            <div class="collection-title">🦕 Dinosaurs Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-dinosaurs"></use></svg> Dinosaurs Collection</div>
             <div class="collection-meta">24 Books · Ages 4–10 · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -134,11 +208,11 @@
         <!-- Space -->
         <div class="collection-card reveal reveal-delay-3" data-category="kids" onclick="window.location='shop.html'" style="grid-row:span 1;">
           <div class="collection-bg" style="background:linear-gradient(135deg,#1A1A2E,#16213E,#0F3460);"></div>
-          <div class="collection-emoji">🚀</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-space"></use></svg></div>
           <div class="collection-overlay" style="background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);"></div>
           <span class="coll-badge"><span class="product-badge badge-best">Best Seller</span></span>
           <div class="collection-info">
-            <div class="collection-title">🚀 Space Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-space"></use></svg> Space Collection</div>
             <div class="collection-meta">32 Books · Ages 5–12 · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -147,10 +221,10 @@
         <!-- Alphabet -->
         <div class="collection-card reveal reveal-delay-1" data-category="educational" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#FFFDE7,#FFF9C4,#FFF59D);"></div>
-          <div class="collection-emoji">🔤</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-alphabet"></use></svg></div>
           <div class="collection-overlay"></div>
           <div class="collection-info">
-            <div class="collection-title">🔤 Alphabet Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-alphabet"></use></svg> Alphabet Collection</div>
             <div class="collection-meta">26 Books · Ages 3–6 · Digital</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -159,10 +233,10 @@
         <!-- Numbers -->
         <div class="collection-card reveal reveal-delay-2" data-category="educational" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD9,#F48FB1);"></div>
-          <div class="collection-emoji">🔢</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-numbers"></use></svg></div>
           <div class="collection-overlay"></div>
           <div class="collection-info">
-            <div class="collection-title">🔢 Numbers Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-numbers"></use></svg> Numbers Collection</div>
             <div class="collection-meta">20 Books · Ages 3–6 · Digital</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -171,10 +245,10 @@
         <!-- Nature -->
         <div class="collection-card reveal reveal-delay-3" data-category="kids" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9,#A5D6A7);"></div>
-          <div class="collection-emoji">🌿</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-nature"></use></svg></div>
           <div class="collection-overlay"></div>
           <div class="collection-info">
-            <div class="collection-title">🌿 Nature Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-nature"></use></svg> Nature Collection</div>
             <div class="collection-meta">36 Books · Ages 5–14 · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -183,11 +257,11 @@
         <!-- Mandala -->
         <div class="collection-card reveal reveal-delay-1" data-category="adults" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7,#CE93D8);"></div>
-          <div class="collection-emoji">🌸</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-mandala"></use></svg></div>
           <div class="collection-overlay"></div>
           <span class="coll-badge"><span class="product-badge badge-best">Top Rated</span></span>
           <div class="collection-info">
-            <div class="collection-title">🌸 Mandala Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-mandala"></use></svg> Mandala Collection</div>
             <div class="collection-meta">45 Books · Ages 12+ · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -196,11 +270,11 @@
         <!-- Holiday -->
         <div class="collection-card reveal reveal-delay-2" data-category="seasonal" onclick="window.location='shop.html'">
           <div class="collection-bg" style="background:linear-gradient(135deg,#FFEBEE,#FF8A80,#E53935);"></div>
-          <div class="collection-emoji">🎄</div>
+          <div class="collection-emoji"><svg><use href="#icon-cat-holiday"></use></svg></div>
           <div class="collection-overlay"></div>
           <span class="coll-badge"><span class="product-badge badge-new">Seasonal</span></span>
           <div class="collection-info">
-            <div class="collection-title">🎄 Holiday Collection</div>
+            <div class="collection-title"><svg><use href="#icon-cat-holiday"></use></svg> Holiday Collection</div>
             <div class="collection-meta">52 Books · All Ages · Digital & Physical</div>
             <a href="shop.html" class="collection-cta">Browse Collection →</a>
           </div>
@@ -231,7 +305,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo">
-            <div class="nav-logo-icon" style="width:36px;height:36px;font-size:1.1rem;">🎨</div>
+            <div class="nav-logo-icon" style="width:36px;height:36px;"><img src="images/logo.svg" alt="ColorSpark Logo" /></div>
             <span>ColorSpark</span>
           </div>
           <p class="footer-desc">Premium coloring books and activity books for children, educators, and adults. Sparking creativity since 2018.</p>
@@ -292,7 +366,7 @@
 
   <div id="cart-overlay" class="cart-overlay"></div>
   <div id="cart-drawer" class="cart-drawer">
-    <div class="cart-header"><div class="cart-title">🛒 Your Cart</div><button class="cart-close">✕</button></div>
+    <div class="cart-header"><div class="cart-title"><svg><use href="#icon-cart"></use></svg> Your Cart</div><button class="cart-close">✕</button></div>
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-footer"><div class="cart-total"><span class="cart-total-label">Total</span><span class="cart-total-price" id="cart-total-price">$0.00</span></div><a href="shop.html" class="btn btn-primary" style="width:100%;justify-content:center;">💳 Checkout</a></div>
   </div>

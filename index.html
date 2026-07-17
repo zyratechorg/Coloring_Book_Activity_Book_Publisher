@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ColorSpark – Premium Coloring & Activity Books for Kids, Teens & Adults</title>
   <meta name="description" content="Discover ColorSpark's premium coloring books and activity books. Shop printable digital downloads and physical books for children, educators, and adults. Educational, fun, and beautifully designed." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,39 +16,40 @@
     /* Hero specific */
     .hero-home { min-height: 100vh; background: var(--grad-hero); }
     .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; min-height: 100vh; padding-top: var(--nav-h); }
-    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; text-align: center; padding-top: calc(var(--nav-h) + 2rem); } }
+    .hero-content { position: relative; z-index: 5; }
+    @media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; text-align: center; padding-top: calc(var(--nav-h) + 2rem); } }
     .hero-tagline { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.8); border: 1px solid var(--border); border-radius: 999px; padding: .35rem 1rem; font-family: var(--font-heading); font-weight: 700; font-size: .82rem; color: var(--sky-blue-dark); margin-bottom: 1.25rem; backdrop-filter: blur(8px); }
     [data-theme="dark"] .hero-tagline { background: rgba(41,182,246,.12); border-color: rgba(41,182,246,.25); color: var(--sky-blue); }
     .hero-h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 900; margin-bottom: 1.25rem; line-height: 1.12; }
     .hero-desc { font-size: 1.12rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 520px; line-height: 1.75; }
-    @media (max-width: 900px) { .hero-desc { margin-inline: auto; } }
+    @media (max-width: 1024px) { .hero-desc { margin-inline: auto; } }
     .hero-features { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2.25rem; }
-    @media (max-width: 900px) { .hero-features { justify-content: center; } }
+    @media (max-width: 1024px) { .hero-features { justify-content: center; } }
     .hero-feature { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--text-secondary); }
     .hero-feature::before { content: '✓'; color: var(--green); font-weight: 800; }
 
     /* Book illustration */
     .book-hero-visual { display: flex; justify-content: center; align-items: center; position: relative; overflow: visible; }
     .book-showcase { position: relative; overflow: visible; }
-    .book-main { width: 280px; height: 360px; border-radius: 16px; background: linear-gradient(145deg, #29B6F6, #9B59B6); display: flex; align-items: center; justify-content: center; font-size: 7rem; box-shadow: 0 30px 80px rgba(41,182,246,.4), -12px 0 30px rgba(0,0,0,.15); animation: floatBook 4s ease-in-out infinite; position: relative; z-index: 2; }
-    .book-secondary { position: absolute; width: 200px; height: 260px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 20px 50px rgba(0,0,0,.2); animation: floatBook 5s ease-in-out infinite; }
-    .book-2 { background: linear-gradient(145deg, #FF6B47, #FFD600); top: -40px; right: -60px; animation-delay: 1s; z-index: 1; }
-    .book-3 { background: linear-gradient(145deg, #4CAF50, #29B6F6); bottom: -30px; left: -50px; animation-delay: 2s; z-index: 1; }
-    .hero-badge { position: absolute; background: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.12); font-family: var(--font-heading); font-weight: 800; font-size: .82rem; display: flex; align-items: center; gap: .4rem; white-space: nowrap; }
+    .book-main { width: 280px; height: 360px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 7rem; box-shadow: 0 30px 80px rgba(41,182,246,.4), -12px 0 30px rgba(0,0,0,.15); animation: floatBook 4s ease-in-out infinite; position: relative; z-index: 2; background-size: cover; background-position: center; }
+    .book-secondary { position: absolute; width: 200px; height: 260px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 20px 50px rgba(0,0,0,.2); animation: floatBook 5s ease-in-out infinite; background-size: cover; background-position: center; }
+    .book-2 { top: -40px; right: -60px; animation-delay: 1s; z-index: 1; }
+    .book-3 { bottom: -30px; left: -50px; animation-delay: 2s; z-index: 1; }
+    .hero-badge { position: absolute; background: #fff; border-radius: 12px; padding: .6rem 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.12); font-family: var(--font-heading); font-weight: 800; font-size: .82rem; display: flex; align-items: center; gap: .4rem; white-space: nowrap; z-index: 3; }
     [data-theme="dark"] .hero-badge { background: var(--bg-card); border: 1px solid var(--border); }
     .badge-1 { top: 20px; left: -30px; }
     .badge-2 { bottom: 40px; right: -20px; }
 
     /* Mobile: scale down the book animation so it fits */
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .book-hero-visual { padding: 3rem 2rem 2rem; width: 100%; }
-      .book-showcase { transform: scale(0.75); transform-origin: center center; }
-      .hero-inner { gap: 2rem; }
+      .book-showcase { transform: scale(0.85); transform-origin: center center; }
+      .hero-inner { gap: 2.5rem; }
       .hero-content .btn-group,
       .hero-content .trust-strip { justify-content: center !important; }
     }
     @media (max-width: 480px) {
-      .book-showcase { transform: scale(0.6); transform-origin: center center; }
+      .book-showcase { transform: scale(0.65); transform-origin: center center; }
       .book-hero-visual { padding: 2rem 1rem 0; min-height: 280px; }
     }
 
@@ -134,11 +135,76 @@
   </style>
 </head>
 <body>
+  <!-- Global SVG Icon Library -->
+  <svg style="display: none;">
+    <symbol id="icon-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+    <symbol id="icon-wishlist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    </symbol>
+    <symbol id="icon-quickview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="21 16 12 21 3 16 3 8 12 3 21 8 21 16"/><polyline points="3 8 12 13 21 8"/><line x1="12" y1="21" x2="12" y2="13"/>
+    </symbol>
+    <symbol id="icon-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+    </symbol>
+    <symbol id="icon-cat-animals" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5C8.13 5 5 8.13 5 12C5 15.87 8.13 19 12 19C15.87 19 19 15.87 19 12" opacity="0.3"/>
+      <circle cx="8" cy="11" r="1.5" fill="currentColor"/><circle cx="16" cy="11" r="1.5" fill="currentColor"/><path d="M10 15c.5.5 1.5.5 2 0" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-cat-dinosaurs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a10 10 0 0 0-10 10c0 4.6 3.1 8.5 7.4 9.6l.6-2a8 8 0 0 1-6-7.6 8 8 0 1 1 15.5-2.8l1.9-.7a10 10 0 0 0-9.4-6.5z"/>
+      <path d="M17 14.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-cat-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 16.5c-1.5 1.5-2.5 3.5-2.5 5.5h22c0-2-1-4-2.5-5.5M12 2v14M8 7l4-5 4 5M7 11h10"/>
+    </symbol>
+    <symbol id="icon-cat-alphabet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 18L8 5l5 13M4.5 14h7M15 9h5v6a3 3 0 0 1-6 0v-6h1"/>
+    </symbol>
+    <symbol id="icon-cat-numbers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5v5h4M7 5v14M15 5h4v5h-4v4h4v5h-4"/>
+    </symbol>
+    <symbol id="icon-cat-nature" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" opacity="0.2"/>
+      <path d="M12 7c-2 2-3 5-1 8s5 3 7 1M12 7c2-2 5-3 8-1s3 5 1 7"/>
+    </symbol>
+    <symbol id="icon-cat-mandala" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" opacity="0.3"/><circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>
+    </symbol>
+    <symbol id="icon-cat-holiday" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l3 6H9zM12 6l5 8H7zM12 12l7 8H5zM12 20v2"/>
+    </symbol>
+    <symbol id="icon-cat-educational" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5v-15z"/>
+    </symbol>
+    <symbol id="icon-cat-fantasy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="currentColor"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+    </symbol>
+    <symbol id="icon-cat-ocean" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 10c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 5.5-2.5 8 0M2 15c2.5-2.5 5.5-2.5 8 0s5.5 2.5 8 0 5.5-2.5 8 0"/>
+    </symbol>
+    <symbol id="icon-cat-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18M5 21V7l4-2v16M13 21V11l3-2v12M19 21V15h2v6"/>
+    </symbol>
+  </svg>
   <!-- ── NAVBAR ────────────────────────────────────── -->
   <nav id="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-logo">
-        <div class="nav-logo-icon">🎨</div>
+        <div class="nav-logo-icon"><img src="images/logo.svg" alt="ColorSpark Logo" /></div>
         <span>ColorSpark</span>
       </a>
       <div class="nav-links">
@@ -155,7 +221,7 @@
         <button class="control-btn theme-toggle-btn" title="Toggle Dark Mode" id="themeToggle">🌙</button>
         <button class="control-btn rtl-toggle-btn" title="Toggle RTL" id="rtlToggle">↔️</button>
         <button class="nav-icon-btn open-cart-btn" title="Shopping Cart" id="cartBtn">
-          🛒
+          <svg><use href="#icon-cart"></use></svg>
           <span class="cart-count" id="cartCount">0</span>
         </button>
         <a href="login.html" class="btn btn-primary btn-sm">Signup</a>
@@ -181,7 +247,7 @@
       <button class="control-btn theme-toggle-btn" title="Toggle Dark Mode">🌙</button>
       <button class="control-btn rtl-toggle-btn" title="Toggle RTL">↔️</button>
       <button class="nav-icon-btn open-cart-btn" title="Shopping Cart">
-        🛒<span class="cart-count" id="cartCountMobile">0</span>
+        <svg><use href="#icon-cart"></use></svg><span class="cart-count" id="cartCountMobile">0</span>
       </button>
       <a href="login.html" class="btn btn-primary btn-sm" style="flex:1;text-align:center;">Signup</a>
     </div>
@@ -189,6 +255,7 @@
 
   <!-- ── HERO ──────────────────────────────────────── -->
   <section class="hero-home" style="position:relative; overflow:hidden;">
+    <div class="dot-pattern-overlay"></div>
     <div class="hero-bg"></div>
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
@@ -221,19 +288,37 @@
           </div>
           <!-- Trust strip -->
           <div class="trust-strip" style="justify-content:flex-start;padding-top:2rem;gap:1.5rem;flex-wrap:wrap;" class="reveal reveal-delay-5">
-            <div class="trust-item"><span class="trust-icon">⭐</span><span>4.9/5 Rating</span></div>
-            <div class="trust-item"><span class="trust-icon">📦</span><span>500+ Books</span></div>
-            <div class="trust-item"><span class="trust-icon">🏫</span><span>1000+ Schools</span></div>
+            <div class="trust-item"><span class="trust-icon"><svg><use href="#icon-star"></use></svg></span><span>4.9/5 Rating</span></div>
+            <div class="trust-item"><span class="trust-icon"><svg><use href="#icon-box"></use></svg></span><span>500+ Books</span></div>
+            <div class="trust-item"><span class="trust-icon"><svg><use href="#icon-school"></use></svg></span><span>1000+ Schools</span></div>
           </div>
         </div>
         <!-- Right Visual -->
         <div class="book-hero-visual reveal-right">
           <div class="book-showcase">
-            <div class="book-main">📚</div>
-            <div class="book-secondary book-2">🦕</div>
-            <div class="book-secondary book-3">🌈</div>
+            <div class="book-main" style="background-image: linear-gradient(135deg, rgba(41, 182, 246, 0.92), rgba(155, 89, 182, 0.92)), url('https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=400&h=500&q=80');">
+              <div style="padding: 1.5rem; text-align: center; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                <svg style="width: 72px; height: 72px; margin-bottom: 1rem; fill: none; stroke: white; stroke-width: 1.5;"><use href="#icon-cat-mandala"></use></svg>
+                <div style="font-family: var(--font-heading); font-size: 1.3rem; font-weight: 900; line-height: 1.2;">CREATIVE</div>
+                <div style="font-size: 0.75rem; opacity: 0.8; letter-spacing: 2px; margin-top: 4px;">MANDALAS</div>
+              </div>
+            </div>
+            <div class="book-secondary book-2" style="background-image: linear-gradient(135deg, rgba(255, 107, 71, 0.92), rgba(255, 214, 0, 0.92)), url('https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=400&h=500&q=80');">
+              <div style="padding: 1rem; text-align: center; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                <svg style="width: 48px; height: 48px; margin-bottom: 0.5rem; fill: none; stroke: white; stroke-width: 1.5;"><use href="#icon-cat-dinosaurs"></use></svg>
+                <div style="font-family: var(--font-heading); font-size: 0.95rem; font-weight: 800; line-height: 1.2;">DINO</div>
+                <div style="font-size: 0.6rem; opacity: 0.8; letter-spacing: 1px; margin-top: 2px;">WORLD</div>
+              </div>
+            </div>
+            <div class="book-secondary book-3" style="background-image: linear-gradient(135deg, rgba(76, 175, 80, 0.92), rgba(41, 182, 246, 0.92)), url('https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=400&h=500&q=80');">
+              <div style="padding: 1rem; text-align: center; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                <svg style="width: 48px; height: 48px; margin-bottom: 0.5rem; fill: none; stroke: white; stroke-width: 1.5;"><use href="#icon-cat-space"></use></svg>
+                <div style="font-family: var(--font-heading); font-size: 0.95rem; font-weight: 800; line-height: 1.2;">SPACE</div>
+                <div style="font-size: 0.6rem; opacity: 0.8; letter-spacing: 1px; margin-top: 2px;">EXPLORER</div>
+              </div>
+            </div>
             <div class="hero-badge badge-1">🎉 New Release!</div>
-            <div class="hero-badge badge-2">⭐ Best Seller</div>
+            <div class="hero-badge badge-2"><svg><use href="#icon-star"></use></svg> Best Seller</div>
           </div>
         </div>
       </div>
@@ -251,18 +336,18 @@
       <div class="cat-scroll-wrapper reveal">
         <button class="cat-scroll-btn prev-btn" aria-label="Previous Categories">‹</button>
         <div class="cat-scroll-row">
-          <div class="cat-mini cat-blue"><span class="cat-mini-icon">🐾</span><span class="cat-mini-name">Animals</span></div>
-          <div class="cat-mini cat-coral"><span class="cat-mini-icon">🦕</span><span class="cat-mini-name">Dinosaurs</span></div>
-          <div class="cat-mini cat-purple"><span class="cat-mini-icon">🚀</span><span class="cat-mini-name">Space</span></div>
-          <div class="cat-mini cat-yellow"><span class="cat-mini-icon">🔤</span><span class="cat-mini-name">Alphabet</span></div>
-          <div class="cat-mini cat-green"><span class="cat-mini-icon">🔢</span><span class="cat-mini-name">Numbers</span></div>
-          <div class="cat-mini cat-blue"><span class="cat-mini-icon">🌿</span><span class="cat-mini-name">Nature</span></div>
-          <div class="cat-mini cat-purple"><span class="cat-mini-icon">🌸</span><span class="cat-mini-name">Mandala</span></div>
-          <div class="cat-mini cat-coral"><span class="cat-mini-icon">🎄</span><span class="cat-mini-name">Holiday</span></div>
-          <div class="cat-mini cat-yellow"><span class="cat-mini-icon">🎓</span><span class="cat-mini-name">Educational</span></div>
-          <div class="cat-mini cat-green"><span class="cat-mini-icon">🦄</span><span class="cat-mini-name">Fantasy</span></div>
-          <div class="cat-mini cat-blue"><span class="cat-mini-icon">🌊</span><span class="cat-mini-name">Ocean</span></div>
-          <div class="cat-mini cat-coral"><span class="cat-mini-icon">🏙️</span><span class="cat-mini-name">City Life</span></div>
+          <div class="cat-mini cat-blue"><span class="cat-mini-icon"><svg><use href="#icon-cat-animals"></use></svg></span><span class="cat-mini-name">Animals</span></div>
+          <div class="cat-mini cat-coral"><span class="cat-mini-icon"><svg><use href="#icon-cat-dinosaurs"></use></svg></span><span class="cat-mini-name">Dinosaurs</span></div>
+          <div class="cat-mini cat-purple"><span class="cat-mini-icon"><svg><use href="#icon-cat-space"></use></svg></span><span class="cat-mini-name">Space</span></div>
+          <div class="cat-mini cat-yellow"><span class="cat-mini-icon"><svg><use href="#icon-cat-alphabet"></use></svg></span><span class="cat-mini-name">Alphabet</span></div>
+          <div class="cat-mini cat-green"><span class="cat-mini-icon"><svg><use href="#icon-cat-numbers"></use></svg></span><span class="cat-mini-name">Numbers</span></div>
+          <div class="cat-mini cat-blue"><span class="cat-mini-icon"><svg><use href="#icon-cat-nature"></use></svg></span><span class="cat-mini-name">Nature</span></div>
+          <div class="cat-mini cat-purple"><span class="cat-mini-icon"><svg><use href="#icon-cat-mandala"></use></svg></span><span class="cat-mini-name">Mandala</span></div>
+          <div class="cat-mini cat-coral"><span class="cat-mini-icon"><svg><use href="#icon-cat-holiday"></use></svg></span><span class="cat-mini-name">Holiday</span></div>
+          <div class="cat-mini cat-yellow"><span class="cat-mini-icon"><svg><use href="#icon-cat-educational"></use></svg></span><span class="cat-mini-name">Educational</span></div>
+          <div class="cat-mini cat-green"><span class="cat-mini-icon"><svg><use href="#icon-cat-fantasy"></use></svg></span><span class="cat-mini-name">Fantasy</span></div>
+          <div class="cat-mini cat-blue"><span class="cat-mini-icon"><svg><use href="#icon-cat-ocean"></use></svg></span><span class="cat-mini-name">Ocean</span></div>
+          <div class="cat-mini cat-coral"><span class="cat-mini-icon"><svg><use href="#icon-cat-city"></use></svg></span><span class="cat-mini-name">City Life</span></div>
         </div>
         <button class="cat-scroll-btn next-btn" aria-label="Next Categories">›</button>
       </div>
@@ -288,7 +373,7 @@
             </div>
           </div>
           <span class="product-badge badge-new">NEW</span>
-          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-001">🤍</button></div>
+          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-001"><svg><use href="#icon-wishlist"></use></svg></button></div>
           <div class="product-info">
             <span style="background:var(--sky-blue-light);color:var(--sky-blue-dark);padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;">DIGITAL PDF</span>
             <h4 style="margin-top:.5rem;">Dino World Adventure</h4>
@@ -296,8 +381,8 @@
             <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(342)</span></div>
             <div class="product-price"><span class="price-current">$8.99</span></div>
             <div class="product-card-footer">
-              <button class="product-add-btn-split" data-id="book-001" data-name="Dino World Adventure" data-price="8.99" data-emoji="🦕" data-type="Digital PDF">🛒 Add to Cart</button>
-              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview">👁️</button>
+              <button class="product-add-btn-split" data-id="book-001" data-name="Dino World Adventure" data-price="8.99" data-emoji="🦕" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
+              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -310,7 +395,7 @@
             </div>
           </div>
           <span class="product-badge badge-new">NEW</span>
-          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-002">🤍</button></div>
+          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-002"><svg><use href="#icon-wishlist"></use></svg></button></div>
           <div class="product-info">
             <span style="background:var(--coral-light);color:var(--coral-dark);padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;">PHYSICAL BOOK</span>
             <h4 style="margin-top:.5rem;">Space Explorer Activity</h4>
@@ -318,8 +403,8 @@
             <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(218)</span></div>
             <div class="product-price"><span class="price-current">$12.99</span></div>
             <div class="product-card-footer">
-              <button class="product-add-btn-split" data-id="book-002" data-name="Space Explorer Activity Book" data-price="12.99" data-emoji="🚀" data-type="Physical Book">🛒 Add to Cart</button>
-              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview">👁️</button>
+              <button class="product-add-btn-split" data-id="book-002" data-name="Space Explorer Activity Book" data-price="12.99" data-emoji="🚀" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
+              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -332,7 +417,7 @@
             </div>
           </div>
           <span class="product-badge badge-best">BEST SELLER</span>
-          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-003">🤍</button></div>
+          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-003"><svg><use href="#icon-wishlist"></use></svg></button></div>
           <div class="product-info">
             <span style="background:var(--purple-light);color:var(--purple-dark);padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;">DIGITAL PDF</span>
             <h4 style="margin-top:.5rem;">Mandala Calm Coloring</h4>
@@ -340,8 +425,8 @@
             <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(506)</span></div>
             <div class="product-price"><span class="price-current">$9.99</span></div>
             <div class="product-card-footer">
-              <button class="product-add-btn-split" data-id="book-003" data-name="Mandala Calm Coloring" data-price="9.99" data-emoji="🌸" data-type="Digital PDF">🛒 Add to Cart</button>
-              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview">👁️</button>
+              <button class="product-add-btn-split" data-id="book-003" data-name="Mandala Calm Coloring" data-price="9.99" data-emoji="🌸" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
+              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -354,7 +439,7 @@
             </div>
           </div>
           <span class="product-badge badge-sale">SALE</span>
-          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-004">🤍</button></div>
+          <div class="product-actions"><button class="product-action-btn wishlist-btn" data-id="book-004"><svg><use href="#icon-wishlist"></use></svg></button></div>
           <div class="product-info">
             <span style="background:var(--sky-blue-light);color:var(--sky-blue-dark);padding:.2rem .6rem;border-radius:999px;font-size:.72rem;font-weight:800;">DIGITAL PDF</span>
             <h4 style="margin-top:.5rem;">Learn ABCs Activity Book</h4>
@@ -362,8 +447,8 @@
             <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(421)</span></div>
             <div class="product-price"><span class="price-current">$7.99</span></div>
             <div class="product-card-footer">
-              <button class="product-add-btn-split" data-id="book-004" data-name="Learn ABCs Activity Book" data-price="7.99" data-emoji="🔤" data-type="Digital PDF">🛒 Add to Cart</button>
-              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview">👁️</button>
+              <button class="product-add-btn-split" data-id="book-004" data-name="Learn ABCs Activity Book" data-price="7.99" data-emoji="🔤" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
+              <button class="product-quick-view-btn quick-preview-btn" title="Quick Preview"><svg><use href="#icon-quickview"></use></svg></button>
             </div>
           </div>
         </div>
@@ -450,7 +535,7 @@
       <div class="grid-3" style="margin-bottom:3rem;">
         <div class="benefit-card reveal reveal-delay-1">
           <div class="benefit-img-wrap" style="background:var(--sky-blue-light);">
-            <img src="images/motor_skills.png" alt="Develops Fine Motor Skills">
+            <img src="images/motor_skills.svg" alt="Develops Fine Motor Skills">
           </div>
           <div class="benefit-content">
             <h4>Develops Fine Motor Skills</h4>
@@ -459,7 +544,7 @@
         </div>
         <div class="benefit-card reveal reveal-delay-2">
           <div class="benefit-img-wrap" style="background:var(--yellow-light);">
-            <img src="images/creative_thinking.png" alt="Sparks Creative Thinking">
+            <img src="images/creative_thinking.svg" alt="Sparks Creative Thinking">
           </div>
           <div class="benefit-content">
             <h4>Sparks Creative Thinking</h4>
@@ -468,7 +553,7 @@
         </div>
         <div class="benefit-card reveal reveal-delay-3">
           <div class="benefit-img-wrap" style="background:var(--coral-light);">
-            <img src="images/focus_calm.png" alt="Improves Focus & Calm">
+            <img src="images/focus_calm.svg" alt="Improves Focus & Calm">
           </div>
           <div class="benefit-content">
             <h4>Improves Focus &amp; Calm</h4>
@@ -477,7 +562,7 @@
         </div>
         <div class="benefit-card reveal reveal-delay-1">
           <div class="benefit-img-wrap" style="background:var(--purple-light);">
-            <img src="images/early_learning.png" alt="Supports Early Learning">
+            <img src="images/early_learning.svg" alt="Supports Early Learning">
           </div>
           <div class="benefit-content">
             <h4>Supports Early Learning</h4>
@@ -486,7 +571,7 @@
         </div>
         <div class="benefit-card reveal reveal-delay-2">
           <div class="benefit-img-wrap" style="background:var(--sky-blue-light);">
-            <img src="images/cultural_awareness.png" alt="Cultural Awareness">
+            <img src="images/cultural_awareness.svg" alt="Cultural Awareness">
           </div>
           <div class="benefit-content">
             <h4>Cultural Awareness</h4>
@@ -495,7 +580,7 @@
         </div>
         <div class="benefit-card reveal reveal-delay-3">
           <div class="benefit-img-wrap" style="background:var(--yellow-light);">
-            <img src="images/confidence.png" alt="Builds Confidence">
+            <img src="images/confidence.svg" alt="Builds Confidence">
           </div>
           <div class="benefit-content">
             <h4>Builds Confidence</h4>
@@ -674,7 +759,7 @@
                 <h4>My First Colors</h4><div class="author">Ages 2–4</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(98)</span></div>
                 <div class="product-price"><span class="price-current">$5.99</span></div>
-                <button class="product-add-btn" data-id="t1" data-name="My First Colors" data-price="5.99" data-emoji="🎨" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="t1" data-name="My First Colors" data-price="5.99" data-emoji="🎨" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="t2" data-name="Animal Friends Book" data-price="6.99" data-emoji="🐾" data-category="toddlers" data-format="physical" data-age="toddler" data-rating="4.8" data-price-sort="6.99">
@@ -682,7 +767,7 @@
                 <div class="book-cover-mockup" style="background: linear-gradient(135deg, #4ECDC4 0%, #556270 100%);">
                   <div class="book-cover-spine"></div>
                   <div class="book-cover-title">Animal Friends</div>
-                  <div class="book-cover-graphic">🐾</div>
+                  <div class="book-cover-graphic"><svg><use href="#icon-cat-animals"></use></svg></div>
                   <div class="book-cover-footer">ColorSpark</div>
                 </div>
               </div>
@@ -691,7 +776,7 @@
                 <h4>Animal Friends Book</h4><div class="author">Ages 2–4</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(76)</span></div>
                 <div class="product-price"><span class="price-current">$6.99</span></div>
-                <button class="product-add-btn" data-id="t2" data-name="Animal Friends Book" data-price="6.99" data-emoji="🐾" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="t2" data-name="Animal Friends Book" data-price="6.99" data-emoji="🐾" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="t3" data-name="Big Bold Shapes" data-price="4.99" data-emoji="🔶" data-category="toddlers" data-format="digital" data-age="toddler" data-rating="4.7">
@@ -708,7 +793,7 @@
                 <h4>Big Bold Shapes</h4><div class="author">Ages 2–4</div>
                 <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(54)</span></div>
                 <div class="product-price"><span class="price-current">$4.99</span></div>
-                <button class="product-add-btn" data-id="t3" data-name="Big Bold Shapes" data-price="4.99" data-emoji="🔶" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="t3" data-name="Big Bold Shapes" data-price="4.99" data-emoji="🔶" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="t4" data-name="Nursery Rhyme Activity" data-price="7.49" data-emoji="🎵" data-category="toddlers" data-format="physical" data-age="toddler" data-rating="4.9">
@@ -725,7 +810,7 @@
                 <h4>Nursery Rhyme Activity</h4><div class="author">Ages 3–5</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(120)</span></div>
                 <div class="product-price"><span class="price-current">$7.49</span></div>
-                <button class="product-add-btn" data-id="t4" data-name="Nursery Rhyme Activity" data-price="7.49" data-emoji="🎵" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="t4" data-name="Nursery Rhyme Activity" data-price="7.49" data-emoji="🎵" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
           </div>
@@ -737,7 +822,7 @@
                 <div class="book-cover-mockup" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
                   <div class="book-cover-spine"></div>
                   <div class="book-cover-title">Dino World</div>
-                  <div class="book-cover-graphic">🦕</div>
+                  <div class="book-cover-graphic"><svg><use href="#icon-cat-dinosaurs"></use></svg></div>
                   <div class="book-cover-footer">ColorSpark</div>
                 </div>
               </div>
@@ -746,7 +831,7 @@
                 <h4>Dino World Adventure</h4><div class="author">Ages 5–9</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(342)</span></div>
                 <div class="product-price"><span class="price-current">$8.99</span></div>
-                <button class="product-add-btn" data-id="k1" data-name="Dino World Adventure" data-price="8.99" data-emoji="🦕" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="k1" data-name="Dino World Adventure" data-price="8.99" data-emoji="🦕" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="k2" data-name="Science Lab Activity" data-price="10.99" data-emoji="🔬" data-category="kids" data-format="physical" data-age="kids" data-rating="4.8">
@@ -763,7 +848,7 @@
                 <h4>Science Lab Activity</h4><div class="author">Ages 6–10</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(185)</span></div>
                 <div class="product-price"><span class="price-current">$10.99</span></div>
-                <button class="product-add-btn" data-id="k2" data-name="Science Lab Activity" data-price="10.99" data-emoji="🔬" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="k2" data-name="Science Lab Activity" data-price="10.99" data-emoji="🔬" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="k3" data-name="Ocean Adventures" data-price="9.49" data-emoji="🐠" data-category="kids" data-format="digital" data-age="kids" data-rating="4.7">
@@ -780,7 +865,7 @@
                 <h4>Ocean Adventures</h4><div class="author">Ages 5–8</div>
                 <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(203)</span></div>
                 <div class="product-price"><span class="price-current">$9.49</span></div>
-                <button class="product-add-btn" data-id="k3" data-name="Ocean Adventures" data-price="9.49" data-emoji="🐠" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="k3" data-name="Ocean Adventures" data-price="9.49" data-emoji="🐠" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="k4" data-name="Superhero Activity Pack" data-price="11.99" data-emoji="🦸" data-category="kids" data-format="physical" data-age="kids" data-rating="4.9">
@@ -797,7 +882,7 @@
                 <h4>Superhero Activity Pack</h4><div class="author">Ages 6–10</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(298)</span></div>
                 <div class="product-price"><span class="price-current">$11.99</span><span class="price-original">$16.99</span></div>
-                <button class="product-add-btn" data-id="k4" data-name="Superhero Activity Pack" data-price="11.99" data-emoji="🦸" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="k4" data-name="Superhero Activity Pack" data-price="11.99" data-emoji="🦸" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
           </div>
@@ -818,7 +903,7 @@
                 <h4>Fantasy World Coloring</h4><div class="author">Ages 10–14</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(167)</span></div>
                 <div class="product-price"><span class="price-current">$12.99</span></div>
-                <button class="product-add-btn" data-id="tw1" data-name="Fantasy World Coloring" data-price="12.99" data-emoji="🧙" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="tw1" data-name="Fantasy World Coloring" data-price="12.99" data-emoji="🧙" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="tw2" data-name="Anime Style Sketchbook" data-price="14.99" data-emoji="🎌" data-category="tweens" data-format="physical" data-age="tweens" data-rating="4.9">
@@ -835,7 +920,7 @@
                 <h4>Anime Style Sketchbook</h4><div class="author">Ages 10–15</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(234)</span></div>
                 <div class="product-price"><span class="price-current">$14.99</span></div>
-                <button class="product-add-btn" data-id="tw2" data-name="Anime Style Sketchbook" data-price="14.99" data-emoji="🎌" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="tw2" data-name="Anime Style Sketchbook" data-price="14.99" data-emoji="🎌" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="tw3" data-name="Science Facts Activity" data-price="11.99" data-emoji="🧬" data-category="tweens" data-format="digital" data-age="tweens" data-rating="4.7">
@@ -852,7 +937,7 @@
                 <h4>Science Facts Activity</h4><div class="author">Ages 10–13</div>
                 <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(89)</span></div>
                 <div class="product-price"><span class="price-current">$11.99</span></div>
-                <button class="product-add-btn" data-id="tw3" data-name="Science Facts Activity" data-price="11.99" data-emoji="🧬" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="tw3" data-name="Science Facts Activity" data-price="11.99" data-emoji="🧬" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="tw4" data-name="City Art Drawing Book" data-price="13.49" data-emoji="🏙️" data-category="tweens" data-format="physical" data-age="tweens" data-rating="4.8">
@@ -860,7 +945,7 @@
                 <div class="book-cover-mockup" style="background: linear-gradient(135deg, #3a7bd5 0%, #3a6073 100%);">
                   <div class="book-cover-spine"></div>
                   <div class="book-cover-title">City Art</div>
-                  <div class="book-cover-graphic">🏙️</div>
+                  <div class="book-cover-graphic"><svg><use href="#icon-cat-city"></use></svg></div>
                   <div class="book-cover-footer">ColorSpark</div>
                 </div>
               </div>
@@ -869,7 +954,7 @@
                 <h4>City Art Drawing Book</h4><div class="author">Ages 11–15</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(143)</span></div>
                 <div class="product-price"><span class="price-current">$13.49</span></div>
-                <button class="product-add-btn" data-id="tw4" data-name="City Art Drawing Book" data-price="13.49" data-emoji="🏙️" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="tw4" data-name="City Art Drawing Book" data-price="13.49" data-emoji="🏙️" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
           </div>
@@ -881,7 +966,7 @@
                 <div class="book-cover-mockup" style="background: linear-gradient(135deg, #f7797d 0%, #FBD786 50%, #C6FFDD 100%);">
                   <div class="book-cover-spine"></div>
                   <div class="book-cover-title">Mandala Calm</div>
-                  <div class="book-cover-graphic">🌸</div>
+                  <div class="book-cover-graphic"><svg><use href="#icon-cat-mandala"></use></svg></div>
                   <div class="book-cover-footer">ColorSpark</div>
                 </div>
               </div>
@@ -890,7 +975,7 @@
                 <h4>Mandala Calm Coloring</h4><div class="author">Ages 14+</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(506)</span></div>
                 <div class="product-price"><span class="price-current">$9.99</span></div>
-                <button class="product-add-btn" data-id="a1" data-name="Mandala Calm Coloring" data-price="9.99" data-emoji="🌸" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="a1" data-name="Mandala Calm Coloring" data-price="9.99" data-emoji="🌸" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="a2" data-name="Botanical Art Book" data-price="14.99" data-emoji="🌺" data-category="adults" data-format="physical" data-age="adults" data-rating="4.8">
@@ -907,7 +992,7 @@
                 <h4>Botanical Art Book</h4><div class="author">Adults</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(312)</span></div>
                 <div class="product-price"><span class="price-current">$14.99</span></div>
-                <button class="product-add-btn" data-id="a2" data-name="Botanical Art Book" data-price="14.99" data-emoji="🌺" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="a2" data-name="Botanical Art Book" data-price="14.99" data-emoji="🌺" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="a3" data-name="Zen Patterns Coloring" data-price="11.99" data-emoji="☯️" data-category="adults" data-format="digital" data-age="adults" data-rating="4.7">
@@ -924,7 +1009,7 @@
                 <h4>Zen Patterns Coloring</h4><div class="author">Adults</div>
                 <div class="product-rating"><span class="stars">★★★★☆</span><span class="rating-count">(198)</span></div>
                 <div class="product-price"><span class="price-current">$11.99</span></div>
-                <button class="product-add-btn" data-id="a3" data-name="Zen Patterns Coloring" data-price="11.99" data-emoji="☯️" data-type="Digital PDF">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="a3" data-name="Zen Patterns Coloring" data-price="11.99" data-emoji="☯️" data-type="Digital PDF"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
             <div class="product-card tilt-card" data-id="a4" data-name="Architecture Art Coloring" data-price="16.99" data-emoji="🏛️" data-category="adults" data-format="physical" data-age="adults" data-rating="4.9">
@@ -941,7 +1026,7 @@
                 <h4>Architecture Art Coloring</h4><div class="author">Adults</div>
                 <div class="product-rating"><span class="stars">★★★★★</span><span class="rating-count">(278)</span></div>
                 <div class="product-price"><span class="price-current">$16.99</span><span class="price-original">$22.99</span></div>
-                <button class="product-add-btn" data-id="a4" data-name="Architecture Art Coloring" data-price="16.99" data-emoji="🏛️" data-type="Physical Book">🛒 Add to Cart</button>
+                <button class="product-add-btn" data-id="a4" data-name="Architecture Art Coloring" data-price="16.99" data-emoji="🏛️" data-type="Physical Book"><svg><use href="#icon-cart"></use></svg> Add to Cart</button>
               </div>
             </div>
           </div>
@@ -965,7 +1050,7 @@
             <div>
               <div class="author-name">Sarah Mitchell</div>
               <div class="author-role">Parent of 2</div>
-              <div class="author-stars">⭐⭐⭐⭐⭐</div>
+              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>
@@ -976,7 +1061,7 @@
             <div>
               <div class="author-name">James Harrison</div>
               <div class="author-role">Elementary Teacher</div>
-              <div class="author-stars">⭐⭐⭐⭐⭐</div>
+              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>
@@ -987,7 +1072,7 @@
             <div>
               <div class="author-name">Priya Sharma</div>
               <div class="author-role">Adult Coloring Enthusiast</div>
-              <div class="author-stars">⭐⭐⭐⭐⭐</div>
+              <div class="author-stars"><svg><use href="#icon-star"></use></svg>⭐⭐⭐⭐</div>
             </div>
           </div>
         </div>
@@ -1000,19 +1085,19 @@
     <div class="container">
       <div class="school-cta reveal">
         <div>
-          <span class="section-label label-blue" style="background:rgba(255,255,255,.15);color:#fff;">🏫 For Schools & Institutions</span>
+          <span class="section-label label-blue" style="background:rgba(255,255,255,.15);color:#fff;"><svg><use href="#icon-school"></use></svg> For Schools & Institutions</span>
           <h2>Bulk Pricing for Schools &amp; Classrooms</h2>
           <p>Order 10+ books and save up to 50%. Custom school packages, teacher resource kits, and institutional billing available.</p>
           <div class="school-stat"><span>✅</span><span>Save up to 50% on bulk orders of 10+ books</span></div>
           <div class="school-stat"><span>✅</span><span>Custom curriculum-aligned book packages</span></div>
           <div class="school-stat"><span>✅</span><span>Free teacher resource guide with every order</span></div>
           <div class="btn-group" style="margin-top:1.5rem;">
-            <a href="contact.html" class="btn btn-yellow btn-lg">🏫 Request School Quote</a>
+            <a href="contact.html" class="btn btn-yellow btn-lg"><svg><use href="#icon-school"></use></svg> Request School Quote</a>
             <a href="contact.html" class="btn btn-outline-white btn-lg">Get a Quote</a>
           </div>
         </div>
         <div style="text-align:center;min-width:200px;">
-          <div style="font-size:6rem;margin-bottom:1rem;animation:floatBook 3s ease-in-out infinite;">🏫</div>
+          <div style="font-size:6rem;margin-bottom:1rem;animation:floatBook 3s ease-in-out infinite;"><svg><use href="#icon-school"></use></svg></div>
           <div style="color:#fff;font-family:var(--font-heading);font-weight:900;font-size:1.5rem;">1,200+</div>
           <div style="color:rgba(255,255,255,.8);font-size:.9rem;">Schools Trust Us</div>
         </div>
@@ -1045,7 +1130,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo">
-            <div class="nav-logo-icon" style="width:36px;height:36px;font-size:1.1rem;">🎨</div>
+            <div class="nav-logo-icon" style="width:36px;height:36px;"><img src="images/logo.svg" alt="ColorSpark Logo" /></div>
             <span>ColorSpark</span>
           </div>
           <p class="footer-desc">Premium coloring books and activity books for children, educators, and adults. Sparking creativity since 2018.</p>
@@ -1108,7 +1193,7 @@
   <div id="cart-overlay" class="cart-overlay"></div>
   <div id="cart-drawer" class="cart-drawer">
     <div class="cart-header">
-      <div class="cart-title">🛒 Your Cart</div>
+      <div class="cart-title"><svg><use href="#icon-cart"></use></svg> Your Cart</div>
       <button class="cart-close">✕</button>
     </div>
     <div class="cart-items" id="cart-items"></div>

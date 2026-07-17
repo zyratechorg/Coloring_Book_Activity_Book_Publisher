@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="motorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29B6F6" />
+      <stop offset="100%" stop-color="#0288D1" />
+    </linearGradient>
+  </defs>
+  <!-- Hand drawing a precision line -->
+  <path d="M 20 80 Q 50 50 80 80 T 110 50" fill="none" stroke="url(#motorGrad)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 6" />
+  <path d="M 15 80 Q 50 45 80 75 T 115 45" fill="none" stroke="url(#motorGrad)" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+  
+  <!-- Pencil/Stylus -->
+  <g transform="translate(60,35) rotate(-35)">
+    <rect x="-6" y="-30" width="12" height="50" rx="3" fill="#FFD600" />
+    <path d="M -6 20 L 0 32 L 6 20 Z" fill="#FFAB91" />
+    <path d="M -2 28 L 0 32 L 2 28 Z" fill="#37474F" />
+    <rect x="-6" y="-35" width="12" height="7" rx="1" fill="#E57373" />
+    <rect x="-6" y="-28" width="12" height="3" fill="#B0BEC5" />
+  </g>
+
+  <!-- Sparkles -->
+  <circle cx="95" cy="50" r="3" fill="#FFD600" />
+  <circle cx="35" cy="65" r="2" fill="#FFD600" />
+</svg>
