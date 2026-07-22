@@ -35,6 +35,7 @@
     .season-card { border-radius: var(--radius-xl); padding: 2.5rem; text-align: center; position: relative; overflow: hidden; cursor: pointer; transition: all var(--transition); min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .season-card:hover { transform: translateY(-8px) scale(1.02); }
     .season-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+    .season-icon svg { width: 3.5rem; height: 3.5rem; fill: none; stroke: currentColor; stroke-width: 2; vertical-align: middle; }
     .season-title { font-family: var(--font-heading); font-weight: 900; font-size: 1.3rem; color: #fff; margin-bottom: .5rem; }
     .season-count { font-size: .88rem; color: rgba(255,255,255,.8); }
     /* Learning */
@@ -377,7 +378,7 @@
       </div>
       <div class="grid-4">
         <div class="season-card reveal reveal-delay-1" style="background:linear-gradient(135deg,#FF6B47,#FFD600);">
-          <span class="season-icon"><svg><use href="#icon-cat-mandala"></use></svg></span>
+          <span class="season-icon">🌸</span>
           <div class="season-title">Spring Bloom</div>
           <div class="season-count">24 Books in Collection</div>
           <a href="collections.html" class="btn btn-outline-white btn-sm" style="margin-top:1rem;">Explore →</a>
